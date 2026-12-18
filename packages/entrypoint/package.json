@@ -1,0 +1,19 @@
+{
+  "name": "@pharos/entrypoint",
+  "private": true,
+  "version": "0.0.0",
+  "author": "lahlan-h",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "check-types": "tsc"
+  },
+  "dependencies": {
+    "@pharos/typescript-config": "*",
+    "@pharos/types": "*",
+    "@pharos/plc": "*",
+    "@pharos/core": "*",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@pharos/types",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@pharos/typescript-config": "*"
+  },
+  "exports": "./src/index.ts"
+}

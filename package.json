@@ -1,0 +1,21 @@
+{
+  "name": "pharos",
+  "private": true,
+  "version": "0.0.0",
+  "author": "lahlan-h",
+  "type": "module",
+  "packageManager": "npm@11.20.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lahlan-h/pharos.git"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "turbo": "^2.10.2",
+    "typescript": "^7.0.2"
+  }
+}

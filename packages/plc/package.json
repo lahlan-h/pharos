@@ -1,0 +1,12 @@
+{
+  "name": "@pharos/plc",
+  "private": true,
+  "version": "0.0.0",
+  "author": "lahlan-h",
+  "type": "module",
+  "dependencies": {
+    "@pharos/typescript-config": "*",
+    "@pharos/types": "*"
+  },
+  "exports": "./src/index.ts"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@pharos/core",
+  "private": true,
+  "version": "0.0.0",
+  "author": "lahlan-h",
+  "type": "module",
+  "dependencies": {
+    "@pharos/typescript-config": "*",
+    "@pharos/types": "*",
+    "@pharos/plc": "*",
+    "@hono/node-server": "^2.1.9",
+    "hono": "^4.13.19"
+  },
+  "exports": "./src/index.ts"
+}

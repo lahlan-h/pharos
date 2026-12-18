@@ -1,0 +1,9 @@
+# node
+node_modules
+
+# secrets 
+.env*
+!.env.example
+
+# build output
+dist
