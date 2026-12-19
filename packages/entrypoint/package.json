@@ -5,15 +5,14 @@
   "author": "lahlan-h",
   "type": "module",
   "scripts": {
-    "dev": "tsx src/index.ts",
+    "dev": "tsx --env-file=../../.env src/index.ts",
     "check-types": "tsc"
   },
   "dependencies": {
-    "@pharos/typescript-config": "*",
-    "@pharos/types": "*",
-    "@pharos/plc": "*",
     "@pharos/core": "*",
-    "dotenv": "^18.0.10",
+    "@pharos/plc": "*",
+    "@pharos/types": "*",
+    "@pharos/typescript-config": "*",
     "zod": "^4.6.7"
   }
 }

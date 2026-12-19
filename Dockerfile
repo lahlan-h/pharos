@@ -1,4 +1,15 @@
 FROM node:26-bookworm-slim
+WORKDIR /pharos
+
+RUN apt-get update \
+&& apt-get install -y --no-install-recommends mbpoll \
+&& rm -rf /var/lib/apt/lists/*
+
+COPY . .
+RUN npm ci
+
 ARG VERSION=dev
 ENV VERSION=$VERSION
-CMD ["node", "-e", "console.log('pharos test build 2', process.env.VERSION); setInterval(() => {}, 1 << 30)"]
+
+ENV VERSION=$VERSION
+CMD ["node_modules/.bin/tsx", "packages/entrypoint/src/index.ts"]

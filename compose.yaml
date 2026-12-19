@@ -1,0 +1,19 @@
+services:
+  pharos:
+    image: ghcr.io/lahlan-h/pharos:test
+    container_name: pharos # watchtower finds pharos by this name
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - /dev:/dev # allow docker to view dev ports
+    device_cgroup_rules:
+      - "c 188:* rmw" # allow docker to read, create, and write to /dev/
+
+  watchtower:
+    image: ghcr.io/nicholas-fedor/watchtower:latest
+    container_name: watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    # check every 2 minutes, only the pharos container, delete the old image after
+    command: --interval 120 --cleanup pharos
