@@ -16,4 +16,4 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     # check every 30 seconds, only the pharos container, delete the old image after
-    command: --interval 30 --cleanup pharos
+    command: --interval 30 --cleanup --include-restarting pharos

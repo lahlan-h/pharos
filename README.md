@@ -80,4 +80,5 @@ docker compose up -d
 
 ```bash
 docker compose ps
+docker compose logs -f pharos
 ```
