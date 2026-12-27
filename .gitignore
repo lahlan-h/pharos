@@ -1,15 +1,9 @@
 # claude
 .claude
 
-# node
-node_modules
-
 # secrets 
 .env*
 !.env.example
-
-# build output
-dist
 
 # python-generated files
 __pycache__/

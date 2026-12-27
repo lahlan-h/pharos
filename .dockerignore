@@ -5,10 +5,11 @@
 .git
 .github
 .venv
+docs/
 
 # claude
 .claude
 
-# Files python generates while running
+# files python generates while running
 __pycache__/
 *.py[oc]
