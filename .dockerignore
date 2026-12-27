@@ -1,0 +1,14 @@
+# secrets 
+.env
+
+# repository
+.git
+.github
+.venv
+
+# claude
+.claude
+
+# Files python generates while running
+__pycache__/
+*.py[oc]

@@ -1,15 +1,12 @@
-FROM node:26-bookworm-slim
-WORKDIR /pharos
+FROM python:3.13-slim
 
-RUN apt-get update \
-&& apt-get install -y --no-install-recommends mbpoll \
-&& rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
+
+WORKDIR /app
 
 COPY . .
-RUN npm ci
 
-ARG VERSION=dev
-ENV VERSION=$VERSION
+# Install packages/libraries once
+RUN uv sync --locked
 
-ENV VERSION=$VERSION
-CMD ["node_modules/.bin/tsx", "packages/entrypoint/src/index.ts"]
+CMD ["uv", "run", "--no-sync", "entry"]

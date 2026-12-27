@@ -10,3 +10,17 @@ node_modules
 
 # build output
 dist
+
+# python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# test runner's scratch folder
+.pytest_cache
+
+# virtual environments
+.venv
