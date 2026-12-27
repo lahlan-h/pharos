@@ -25,7 +25,7 @@ jobs:
 
     # Steps run in order, top to bottom. IF one fails, the rest are skipped
     steps:
-      # 1. Download the repository code onto a fresh ubuntu machine
+      # 1. Download the repository code onto the fresh ubuntu machine
       - name: Fetch the code
         uses: actions/checkout@v7 # ready made action
 
