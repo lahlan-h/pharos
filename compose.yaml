@@ -1,6 +1,6 @@
 services:
   pharos:
-    image: ghcr.io/lahlan-h/pharos:test
+    image: ghcr.io/lahlan-h/pharos:latest
     container_name: pharos # watchtower finds pharos by this name
     restart: unless-stopped
     env_file: .env
@@ -16,4 +16,4 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     # check every 2 minutes, only the pharos container, delete the old image after
-    command: --interval 120 --cleanup pharos
+    command: --interval 30 --cleanup pharos
