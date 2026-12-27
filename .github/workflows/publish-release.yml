@@ -50,5 +50,4 @@ jobs:
           push: true
           tags: |
             ${{ env.IMAGE }}:${{ env.VERSION }}
-            ${{ env.IMAGE }}:stable
-            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:release
