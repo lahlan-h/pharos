@@ -1,5 +1,5 @@
 # The NAME of the workflow
-name: Release build
+name: Release development
 
 # WHEN the workflow runs
 on:
@@ -20,7 +20,7 @@ env:
 jobs:
   build:
     # Each time this workflow runs GitHub provides a fresh linux machine
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
 
     # Steps run in order, top to bottom. IF one fails, the rest are skipped
     steps:
@@ -45,6 +45,7 @@ jobs:
         uses: docker/build-push-action@v7 # ready made action
         with:
           context: .
+          platforms: linux/arm64
           push: true
           tags: |
             ${{ env.IMAGE }}:latest
