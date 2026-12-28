@@ -73,6 +73,9 @@ ssh pi@pharos.local ls /dev/serial/by-id/
 ```bash
 ssh -t pi@pharos.local "sudo raspi-config nonint do_spi 0"
 
+# Free GPIO 9 from SPI for the display
+
+
 # Confirm SPI is enabled
 ssh -t pi@pharos.local "ls /dev/spidev0.*" # should list spidev0.0 and spidev0.1
 ```
