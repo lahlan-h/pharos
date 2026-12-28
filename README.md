@@ -14,7 +14,7 @@
 
 <h2> Hardware Overview </h2>
 
-<p> PHAORS is built around a Raspberry Pi Zero 2 W, paired with a PIM589 display hat and a WS-19635 Ethernet/USB Hub. The enclosure is 3D-printed in PETG to withstand occasional high temperatures from the device. </p>
+PHAROS is built around a Raspberry Pi Zero 2 W, paired with a Display HAT Mini (PIM589) and a WS-19635 PoE Ethernet/USB HUB HAT. The enclosure is 3D-printed in PETG to withstand occasional high temperatures from the device.
 
 <p align="center">
   <img src="docs/images/pharos-unit.png" style="border: 1px solid #ffffff; border-radius: 7px; padding: 12px;"/>
@@ -24,11 +24,15 @@
 
 ### Hardware
 
+See the [Hardware Assembly guide](docs/hardware-assembly.md) to build your own unit.
+
 - Raspberry Pi Zero 2 W
-- PIM589 Display Hat
-- WS-19635 Ethernet/USB Hub
+- Display HAT Mini (PIM589)
+- WS-19635 PoE Ethernet/USB HUB HAT
 - FX3U-24MT (OpenPLC Bootloader)
 - USB to RS-232 (DB9) adapter
+- microSD Card
+- PAU0A AC600 Dual Band (2.4GHz and 5GHz) Wireless AC USB Adapter
 
 ### Software
 
@@ -38,6 +42,16 @@
 - Git (on your computer)
 
 <h2> Installation Steps </h2>
+
+### 0. Flash the SD card
+
+Flash Raspberry Pi OS Lite (64-bit) using the Raspberry Pi Imager application; ensure the flash has the following settings:
+
+- Hostname: `pharos`
+- Username: `pi`
+- Enable SSH
+
+Do not configure Wi-Fi when flashing; PHAROS manages the wireless interfaces, and configuring Wi-Fi may conflict with it. Utilise Ethernet for the steps below (ensure the Ethernet connection provides internet access).
 
 ### 1. Clone the repository
 
@@ -56,11 +70,18 @@ ssh pi@pharos.local ls /dev/serial/by-id/
 
 ### 3. Configure the environment
 
-Copy the example environment file and set the serial device paths
+Copy the example environment file
 
 ```bash
 cp .env.example .env
 nano .env
+```
+
+Set the serial device path to the adapter name from step 2, prefixed with `/dev/serial/by-id/`
+
+```bash
+# I/O Devices
+RS232=/dev/serial/by-id/DEVICE_ID_HERE
 ```
 
 ### 4. Deploy to the Raspberry Pi
@@ -69,7 +90,7 @@ nano .env
 scp compose.yaml .env pi@pharos.local:~/
 ```
 
-### 5. Start Pharos
+### 5. Start PHAROS
 
 ```bash
 ssh pi@pharos.local
