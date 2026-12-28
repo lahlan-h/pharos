@@ -2,12 +2,14 @@ services:
   pharos:
     image: ghcr.io/lahlan-h/pharos:latest # use :latest for development or :release for production
     container_name: pharos # watchtower finds pharos by this name
-    restart: unless-stopped
     env_file: .env
+    restart: unless-stopped
     volumes:
       - /dev:/dev # allow docker to view dev ports
     device_cgroup_rules:
-      - "c 188:* rmw" # allow docker to read, create, and write to /dev/
+      - "c 188:* rmw" # USB serial (ttyUSB*)
+      - "c 153:* rw" # SPI (spidev*) - display pixels
+      - "c 254:* rw" # GPIO (gpiochip*) - buttons, LED, backlight
 
   watchtower:
     image: ghcr.io/nicholas-fedor/watchtower:latest
