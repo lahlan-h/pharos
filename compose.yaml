@@ -4,6 +4,7 @@ services:
     container_name: pharos # watchtower finds pharos by this name
     env_file: .env
     restart: unless-stopped
+    privileged: true # full hardware access
     volumes:
       - /dev:/dev # allow docker to view dev ports
     device_cgroup_rules:
