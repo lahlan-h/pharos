@@ -17,6 +17,6 @@ def main() -> None:
     for text, colour in cycle(screens):
         draw.rectangle((0, 0, frame.width, frame.height), fill=colour)  # also wipes the last screen
         draw.text((10, 10), text, fill="white", font=font)
-        display.display()
         draw.text((frame.width - 10, frame.height - 10), app_version, fill="white", font=font, anchor="rd")
+        display.display()
         sleep(5)
