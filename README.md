@@ -14,7 +14,7 @@
 
 <h2> Hardware Overview </h2>
 
-<p> Pharos is built around a Raspberry Pi Zero 2 W, paired with a PIM589 display hat and a WS-19635 Ethernet/USB Hub. The enclosure is 3D-printed in PETG to withstand occasional high temperatures from the device. </p>
+<p> PHAORS is built around a Raspberry Pi Zero 2 W, paired with a PIM589 display hat and a WS-19635 Ethernet/USB Hub. The enclosure is 3D-printed in PETG to withstand occasional high temperatures from the device. </p>
 
 <p align="center">
   <img src="docs/images/pharos-unit.png" style="border: 1px solid #ffffff; border-radius: 7px; padding: 12px;"/>
