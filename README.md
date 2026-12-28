@@ -68,7 +68,16 @@ List the adapters plugged into the Raspberry Pi
 ssh pi@pharos.local ls /dev/serial/by-id/
 ```
 
-### 3. Configure the environment
+### 3. Enable SPI on the Pi
+
+```bash
+ssh -t pi@pharos.local "sudo raspi-config nonint do_spi 0"
+
+# Confirm SPI is enabled
+ssh -t pi@pharos.local "ls /dev/spidev0.*" # should list spidev0.0 and spidev0.1
+```
+
+### 4. Configure the environment
 
 Copy the example environment file
 
@@ -84,20 +93,20 @@ Set the serial device path to the adapter name from step 2, prefixed with `/dev/
 RS232=/dev/serial/by-id/DEVICE_ID_HERE
 ```
 
-### 4. Deploy to the Raspberry Pi
+### 5. Deploy to the Raspberry Pi
 
 ```bash
 scp compose.yaml .env pi@pharos.local:~/
 ```
 
-### 5. Start PHAROS
+### 6. Start PHAROS
 
 ```bash
 ssh pi@pharos.local
 docker compose up -d
 ```
 
-### 6. Verify deployment
+### 7. Verify deployment
 
 ```bash
 docker compose ps
