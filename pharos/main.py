@@ -37,10 +37,15 @@ def main() -> None:
         plc = PLC(os.environ["RS232"])
         state = State()
 
+        last_button = None
+
         while True:
             button = display.get_button_press()
 
-            display.draw_operation_screen(button)
+            if button is not None:
+                last_button = button
+
+            display.draw_operation_screen(last_button)
             sleep(0.2)
 
     except ValueError as error:

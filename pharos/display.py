@@ -2,6 +2,8 @@ import textwrap
 from importlib.metadata import version
 from pathlib import Path
 from queue import Empty, Queue
+from threading import Thread
+from time import sleep
 
 from displayhatmini import DisplayHATMini
 from PIL import Image, ImageDraw, ImageFont
@@ -41,7 +43,7 @@ class Display:
 
         # button and LED implementation
         self.button_presses = Queue()
-        self.display.on_button_pressed(self.handle_button)
+        Thread(target=self.watch_buttons, daemon=True).start()
         self.led_colour = "#FFFFFF"
 
     def show_led(self) -> None:
@@ -50,10 +52,17 @@ class Display:
     def show(self) -> None:
         self.display.st7789.display(self.frame.rotate(180))  # panel is mounted upside down
 
-    # pim589 display library calls this function and provides
-    def handle_button(self, pin: int) -> None:
-        if self.display.read_button(pin):
-            self.button_presses.put(BUTTON_NAMES[pin])
+    # runs in the background, checking the buttons 50 times a second
+    def watch_buttons(self) -> None:
+        was_pressed = {pin: False for pin in BUTTON_NAMES}
+
+        while True:
+            for pin, name in BUTTON_NAMES.items():
+                is_pressed = self.display.read_button(pin)
+                if is_pressed and not was_pressed[pin]:  # just went down
+                    self.button_presses.put(name)
+                was_pressed[pin] = is_pressed
+            sleep(0.02)
 
     # returns "A", "B", "C", "D" or None
     def get_button_press(self) -> str | None:
