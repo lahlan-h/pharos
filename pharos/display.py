@@ -31,6 +31,9 @@ class Display:
         self.text_font = ImageFont.truetype(FONT_PATH, size=26)
         self.display = DisplayHATMini(self.frame)
 
+    def set_led(self) -> None:
+        pass
+
     def show(self) -> None:
         self.display.st7789.display(self.frame.rotate(180))  # panel is mounted upside down
 
@@ -38,7 +41,7 @@ class Display:
         self.draw.rectangle((0, 0, self.frame.width, self.frame.height), fill=self.background)
 
         self.draw.text((10, 10), "PHAROS", fill=self.text, font=self.title_font)
-        self.draw.text((260, 231), self.app_version, fill=self.text_muted, font=self.text_font)
+        self.draw.text((260, 220), self.app_version, fill=self.text_muted, font=self.text_font)
 
         self.show()
 
