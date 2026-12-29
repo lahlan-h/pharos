@@ -5,6 +5,7 @@ from time import sleep
 
 from pharos.display import Display
 from pharos.plc import PLC
+from pharos.buttons import Buttons
 
 
 class Mode(Enum):
@@ -35,12 +36,13 @@ def main() -> None:
     try:
         check_environment()
         plc = PLC(os.environ["RS232"])
+        buttons = Buttons(display.display)
         state = State()
 
         last_button = None
 
         while True:
-            button = display.get_button_press()
+            button = buttons.get_press()
 
             if button is not None:
                 last_button = button
