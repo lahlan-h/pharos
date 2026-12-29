@@ -27,8 +27,8 @@ class Display:
         self.frame = Image.new("RGB", (DisplayHATMini.WIDTH, DisplayHATMini.HEIGHT))
         self.draw = ImageDraw.Draw(self.frame)
         self.draw.fontmode = "1"  # no text smoothing
-        self.title_font = ImageFont.truetype(FONT_PATH, size=29)
-        self.text_font = ImageFont.truetype(FONT_PATH, size=17)
+        self.title_font = ImageFont.truetype(FONT_PATH, size=45)
+        self.text_font = ImageFont.truetype(FONT_PATH, size=26)
         self.display = DisplayHATMini(self.frame)
 
     def show(self) -> None:
@@ -50,6 +50,6 @@ class Display:
         lines = textwrap.wrap(f"- {error_description}", width=40)
         self.draw.text((20, 20), "\n".join(lines), fill=self.text_muted, font=self.text_font)
 
-        self.draw.text((260, 231), self.app_version, fill=self.text_muted, font=self.text_font)
+        self.draw.text((260, 220), self.app_version, fill=self.text_muted, font=self.text_font)
 
         self.show()
