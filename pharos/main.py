@@ -1,22 +1,46 @@
 import os
+from dataclasses import dataclass
+from enum import Enum
 from time import sleep
 
 from pharos.display import Display
+from pharos.plc import PLC
+
+
+class Mode(Enum):
+    OPERATION = "operation"
+    CONFIGURATION = "configuration"
+
+
+@dataclass
+class State:
+    mode: Mode = Mode.OPERATION
+    plc_online: bool = False
+    api_online: bool = False
+
 
 REQUIRED_SETTINGS = ["RS232"]
+
+
+def check_environment() -> None:
+    # retrieve .env file settings and check for missing required settings
+    for key in REQUIRED_SETTINGS:
+        if os.environ.get(key, "") == "":
+            raise ValueError(f"{key} has been assigned to nothing.")
 
 
 def main() -> None:
     display = Display()
 
     try:
-        # retrieve .env file settings and check for missing required settings
-        for key in REQUIRED_SETTINGS:
-            if os.environ.get(key, "") == "":
-                raise ValueError(f"{key} has been assigned to nothing.")
+        check_environment()
+        plc = PLC(os.environ["RS232"])
+        state = State()
 
         while True:
-            display.draw_operation_screen()
+            button = display.get_button_press()
+
+            display.draw_operation_screen(button)
             sleep(0.2)
 
     except ValueError as error:
