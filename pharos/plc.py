@@ -5,10 +5,8 @@ from pymodbus import ModbusException
 class PLC:
     def __init__(self, rs232_port):
         self.online = False
-        self.rs232 = rs232_port
-        self.client = ModbusSerialClient(
-            self.rs232_port, baudrate=57600, parity="N", timeout=0.5, retries=0
-        )
+        self.rs232_port = rs232_port
+        self.client = ModbusSerialClient(self.rs232_port, baudrate=57600, parity="N", timeout=0.5, retries=0)
 
     def is_online(self) -> bool:
         try:
