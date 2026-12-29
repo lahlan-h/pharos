@@ -1,7 +1,7 @@
 import os
 from time import sleep
 
-from display import Display
+from pharos.display import Display
 
 REQUIRED_SETTINGS = ["RS232"]
 
@@ -17,7 +17,7 @@ def main() -> None:
 
         while True:
             display.draw_operation_screen()
-            sleep(1)
+            sleep(0.2)
 
     except ValueError as error:
         display.draw_error_screen(str(error))

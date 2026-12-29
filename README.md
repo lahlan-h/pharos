@@ -118,6 +118,9 @@ docker compose up -d
 ```bash
 docker compose ps
 docker compose logs -f pharos
+
+# container unresponsive?
+docker compose logs --tail 30 pharos
 ```
 
 <h2> Attributions </h2>
