@@ -33,7 +33,6 @@ class Display:
 
         # display implementation
         self.frame = Image.new("RGB", (DisplayHATMini.WIDTH, DisplayHATMini.HEIGHT))
-        self.led_colour = "#FFFFFF"
         self.draw = ImageDraw.Draw(self.frame)
         self.draw.fontmode = "1"  # no text smoothing
         self.title_font = ImageFont.truetype(FONT_PATH, size=45)
@@ -42,6 +41,8 @@ class Display:
 
         # button and LED implementation
         self.button_presses = Queue()
+        self.display.on_button_pressed(self.handle_button)
+        self.led_colour = "#FFFFFF"
 
     def show_led(self) -> None:
         self.display.set_led(self.led_colour)
