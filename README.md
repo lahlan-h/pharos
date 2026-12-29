@@ -71,10 +71,14 @@ ssh pi@pharos.local ls /dev/serial/by-id/
 ### 3. Enable SPI on the Pi
 
 ```bash
+# Enable SPI
 ssh -t pi@pharos.local "sudo raspi-config nonint do_spi 0"
 
 # Free GPIO 9 from SPI for the display
+ssh -t pi@pharos.local "sudo sed -i '\$a [all]\ndtoverlay=spi0-2cs,no_miso' /boot/firmware/config.txt"
 
+# Reboot to apply
+ssh -t pi@pharos.local "sudo reboot"
 
 # Confirm SPI is enabled
 ssh -t pi@pharos.local "ls /dev/spidev0.*" # should list spidev0.0 and spidev0.1
@@ -115,3 +119,8 @@ docker compose up -d
 docker compose ps
 docker compose logs -f pharos
 ```
+
+<h2> Attributions </h2>
+
+- [Nand Reader Legs - M2.5 Nut Leg](https://www.printables.com/model/108891-nand-reader-legs-m25-nut-leg-tightening-tool) by 3k334tb
+- [VT323 Font](https://fonts.google.com/specimen/VT323?preview.script=Latn) by Peter Hull

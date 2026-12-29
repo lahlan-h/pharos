@@ -1,0 +1,18 @@
+from pymodbus.client import ModbusSerialClient
+from pymodbus import ModbusException
+
+
+class PLC:
+    def __init__(self, rs232_port):
+        self.online = False
+        self.rs232 = rs232_port
+        self.client = ModbusSerialClient(
+            self.rs232_port, baudrate=57600, parity="N", timeout=0.5, retries=0
+        )
+
+    def is_online(self) -> bool:
+        try:
+            response = self.client.read_holding_registers(2, count=1, device_id=1)
+            self.online = not response.isError()
+        except ModbusException:
+            self.online = False

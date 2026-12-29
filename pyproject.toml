@@ -5,8 +5,9 @@ description = "A Raspberry Pi-based project for interfacing with PLCs and explor
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "displayhatmini>=0.0.2",
+    "displayhatmini>=0.0.2; sys_platform == 'linux'",
     "pillow>=13.0.0",
+    "pymodbus[serial]>=3.17.0",
 ]
 
 [project.scripts]
