@@ -5,6 +5,8 @@ from pathlib import Path
 from displayhatmini import DisplayHATMini
 from PIL import Image, ImageDraw, ImageFont
 
+from pharos.plc import PLC
+
 FONT_PATH = Path(__file__).parent / "fonts" / "VT323-Regular.ttf"
 
 BACKGROUND = "#12151a"
@@ -41,12 +43,13 @@ class Display:
 
     # screens
 
-    def draw_operation_screen(self, button: str | None) -> None:
+    def draw_operation_screen(self, plc: PLC, button: str | None) -> None:
+        """Writes operation screen to PIM589 display"""
         self.clear(BACKGROUND)
 
         self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
 
-        if button == None:
+        if button is None:
             self.draw.text((50, 50), "No press", fill=TEXT_MUTED, font=self.text_font)
         else:
             self.draw.text((50, 50), button, fill=TEXT, font=self.text_font)
@@ -55,6 +58,7 @@ class Display:
         self.show()
 
     def draw_error_screen(self, error_description) -> None:
+        """Writes error screen to PIM589 display"""
         self.clear(BACKGROUD_ERROR)
 
         self.draw.text((10, 10), "PHAROS experienced an error", fill=TEXT, font=self.text_font)

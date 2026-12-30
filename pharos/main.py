@@ -24,10 +24,14 @@ REQUIRED_SETTINGS = ["RS232"]
 
 
 def check_environment() -> None:
-    # retrieve .env file settings and check for missing required settings
+    # Raise ValueError if a required setting is missing or empty.
     for key in REQUIRED_SETTINGS:
         if os.environ.get(key, "") == "":
             raise ValueError(f"{key} has been assigned to nothing.")
+
+
+def poll_state(state: State) -> None:
+    pass
 
 
 def main() -> None:
@@ -47,7 +51,11 @@ def main() -> None:
             if button is not None:
                 last_button = button
 
-            display.draw_operation_screen(last_button)
+            if button == "A":
+                display.draw_error_screen("User triggered error screen.")
+            else:
+                display.draw_operation_screen(plc, last_button)
+
             sleep(0.2)
 
     except ValueError as error:
