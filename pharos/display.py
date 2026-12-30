@@ -56,7 +56,7 @@ class Display:
         self.clear(BACKGROUND)
 
         self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
-        self.draw.text((50, 60), "Operation Screen", fill=TEXT, font=self.text_font)
+        self.draw.text((50, 60), "Configuration Screen", fill=TEXT, font=self.text_font)
 
         self.draw_version()
         self.show()
@@ -65,9 +65,13 @@ class Display:
         """Writes error screen to PIM589 display"""
         self.clear(BACKGROUD_ERROR)
 
+        margin = 10
+        char_width = self.draw.textlength("M", font=self.text_font)
+        max_chars = int((self.frame.width - 2 * margin) // char_width)
+        lines = textwrap.wrap(error_description, width=max_chars, initial_indent="- ", subsequent_indent="  ")
+
         self.draw.text((10, 10), "PHAROS experienced an error", fill=TEXT, font=self.text_font)
-        lines = textwrap.wrap(f"- {error_description}", width=40)
-        self.draw.text((20, 40), "\n".join(lines), fill=TEXT_MUTED, font=self.text_font)
+        self.draw.text((margin, 40), "\n".join(lines), fill=TEXT_MUTED, font=self.text_font)
 
         self.draw_version()
         self.show()
