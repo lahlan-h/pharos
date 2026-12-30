@@ -63,7 +63,7 @@ def main() -> None:
                 case Mode.CONFIGURATION:
                     display.draw_configuration_screen()
                 case Mode.ERROR:
-                    display.draw_error_screen()
+                    display.draw_error_screen("User triggered an error, please talk to device administrators")
 
             sleep(0.2)
 
