@@ -3,35 +3,36 @@ from dataclasses import dataclass
 from enum import Enum
 from time import sleep
 
+from pharos.buttons import Buttons
 from pharos.display import Display
 from pharos.plc import PLC
-from pharos.buttons import Buttons
 
 
 class Mode(Enum):
     OPERATION = "operation"
     CONFIGURATION = "configuration"
+    ERROR = "error"
 
 
 @dataclass
 class State:
     mode: Mode = Mode.OPERATION
     plc_online: bool = False
-    api_online: bool = False
 
 
 REQUIRED_SETTINGS = ["RS232"]
 
 
 def check_environment() -> None:
-    # Raise ValueError if a required setting is missing or empty.
+    """Raise ValueError if a required setting is missing or empty."""
     for key in REQUIRED_SETTINGS:
         if os.environ.get(key, "") == "":
             raise ValueError(f"{key} has been assigned to nothing.")
 
 
-def poll_state(state: State) -> None:
-    pass
+def update_state(state: State, plc: PLC) -> None:
+    """Refresh the state dataclass"""
+    state.plc_online = plc.is_online()
 
 
 def main() -> None:
@@ -43,18 +44,26 @@ def main() -> None:
         buttons = Buttons(display.display)
         state = State()
 
-        last_button = None
-
         while True:
             button = buttons.get_press()
 
-            if button is not None:
-                last_button = button
+            match button:
+                case "A" | "B":
+                    state.mode = Mode.ERROR
+                case "X":
+                    state.mode = Mode.CONFIGURATION
+                case "Y":
+                    state.mode = Mode.OPERATION
 
-            if button == "A":
-                display.draw_error_screen("User triggered error screen.")
-            else:
-                display.draw_operation_screen(plc, last_button)
+            # Update state object later with update_state()
+
+            match state.mode:
+                case Mode.OPERATION:
+                    display.draw_operation_screen()
+                case Mode.CONFIGURATION:
+                    display.draw_configuration_screen()
+                case Mode.ERROR:
+                    display.draw_error_screen()
 
             sleep(0.2)
 

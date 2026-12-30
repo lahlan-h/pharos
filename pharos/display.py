@@ -5,8 +5,6 @@ from pathlib import Path
 from displayhatmini import DisplayHATMini
 from PIL import Image, ImageDraw, ImageFont
 
-from pharos.plc import PLC
-
 FONT_PATH = Path(__file__).parent / "fonts" / "VT323-Regular.ttf"
 
 BACKGROUND = "#12151a"
@@ -43,16 +41,22 @@ class Display:
 
     # screens
 
-    def draw_operation_screen(self, plc: PLC, button: str | None) -> None:
+    def draw_operation_screen(self) -> None:
         """Writes operation screen to PIM589 display"""
         self.clear(BACKGROUND)
 
         self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
+        self.draw.text((50, 60), "Operation Screen", fill=TEXT, font=self.text_font)
 
-        if button is None:
-            self.draw.text((50, 50), "No press", fill=TEXT_MUTED, font=self.text_font)
-        else:
-            self.draw.text((50, 50), button, fill=TEXT, font=self.text_font)
+        self.draw_version()
+        self.show()
+
+    def draw_configuration_screen(self) -> None:
+        """Writes configuration screen to PIM589 display"""
+        self.clear(BACKGROUND)
+
+        self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
+        self.draw.text((50, 60), "Operation Screen", fill=TEXT, font=self.text_font)
 
         self.draw_version()
         self.show()
@@ -63,7 +67,7 @@ class Display:
 
         self.draw.text((10, 10), "PHAROS experienced an error", fill=TEXT, font=self.text_font)
         lines = textwrap.wrap(f"- {error_description}", width=40)
-        self.draw.text((20, 20), "\n".join(lines), fill=TEXT_MUTED, font=self.text_font)
+        self.draw.text((20, 40), "\n".join(lines), fill=TEXT_MUTED, font=self.text_font)
 
         self.draw_version()
         self.show()

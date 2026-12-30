@@ -1,5 +1,5 @@
-from pymodbus.client import ModbusSerialClient
 from pymodbus import ModbusException
+from pymodbus.client import ModbusSerialClient
 
 
 class PLC:
@@ -15,3 +15,5 @@ class PLC:
             self.online = not response.isError()
         except ModbusException:
             self.online = False
+
+        return self.online
