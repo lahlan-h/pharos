@@ -46,8 +46,8 @@ class Display:
 
     def draw_row(self, y_axis: int, subject: str, content: str, colour: str) -> None:
         """Draws a muted subject with its content in a fixed column beside it."""
-        self.draw.text((25, y_axis), subject, fill=TEXT_MUTED, font=self.text_font)
-        self.draw.text((95, y_axis), content, fill=colour, font=self.text_font)
+        self.write_text(25, y_axis, subject, TEXT_MUTED, self.text_font)
+        self.write_text(95, y_axis, content, colour, self.text_font)
 
     def draw_status(self, x_axis: int, y_axis: int, subject: str, online: bool) -> None:
         """Draws a coloured dot with '<subject> online' or '<subject> offline' in the top right."""
@@ -61,13 +61,21 @@ class Display:
         """Draws a muted horizontal line across the screen."""
         self.draw.line((10, y_axis, self.frame.width - 10, y_axis), fill=TEXT_MUTED)
 
+    def write_text(self, x_axis: int, y_axis: int, text: str, colour: str, font: ImageFont.FreeTypeFont) -> None:
+        """Draws text that wraps onto new lines"""
+        char_width = self.draw.textlength("M", font=self.text_font)
+        max_chars = int((self.frame.width - x_axis - 10) // char_width)
+        lines = textwrap.wrap(text, width=max_chars)
+
+        self.draw.text((x_axis, y_axis), "\n".join(lines), fill=colour, font=font)
+
     # screens
 
     def draw_operation_screen(self, state: State) -> None:
         """Writes operation screen to PIM589 display"""
         self.clear(BACKGROUND)
 
-        self.draw.text((10, 15), "PHAROS", fill=TEXT, font=self.title_font)
+        self.write_text(10, 15, "PHAROS", TEXT, self.title_font)
 
         self.draw_status(186, 8, "Rig", state.plc_online)
         self.draw_status(186, 32, "API", True)
@@ -86,12 +94,25 @@ class Display:
         """Writes configuration screen to PIM589 display"""
         self.clear(BACKGROUND)
 
-        self.draw.text((10, 15), "SETTINGS", fill=TEXT, font=self.title_font)
+        self.write_text(10, 15, "SETTINGS", TEXT, self.title_font)
 
         self.draw_status(186, 8, "Rig", state.plc_online)
         self.draw_status(186, 32, "API", True)
 
-        # Cable message goes here ...
+        self.draw_line(66)
+
+        if not state.ethernet_in:
+            self.write_text(25, 75, "Waiting for cable", TEXT, self.text_font)
+            self.write_text(25, 105, "Plug into the ethernet port on the PHAROS unit.", TEXT_MUTED, self.text_font)
+        elif state.ethernet_address == "":
+            self.write_text(25, 75, "Cable in, no address", WARNING, self.text_font)
+            self.write_text(25, 105, "On a laptop, turn on internet sharing.", TEXT_MUTED, self.text_font)
+        elif not state.internet_online:
+            self.write_text(25, 75, "Cable in, no internet", WARNING, self.text_font)
+            self.write_text(25, 105, f"Staff sign in at {state.ethernet_address}:8000", TEXT_MUTED, self.text_font)
+        else:
+            self.write_text(25, 75, "Cable connected", SUCCESS, self.text_font)
+            self.write_text(25, 105, f"Staff sign in at {state.ethernet_address}:8000", TEXT_MUTED, self.text_font)
 
         self.draw_version()
         self.show()
@@ -100,13 +121,7 @@ class Display:
         """Writes error screen to PIM589 display"""
         self.clear(BACKGROUD_ERROR)
 
-        margin = 10
-        char_width = self.draw.textlength("M", font=self.text_font)
-        max_chars = int((self.frame.width - 2 * margin) // char_width)
-        lines = textwrap.wrap(error_description, width=max_chars, initial_indent="- ", subsequent_indent="  ")
+        self.write_text(10, 10, "Pharos experienced an error", TEXT)
+        self.write_text(10, 10, error_description, TEXT)
 
-        self.draw.text((10, 10), "PHAROS experienced an error", fill=TEXT, font=self.text_font)
-        self.draw.text((margin, 40), "\n".join(lines), fill=TEXT, font=self.text_font)
-
-        self.draw_version()
         self.show()

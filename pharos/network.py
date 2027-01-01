@@ -1,0 +1,49 @@
+import socket
+from pathlib import Path
+from time import sleep
+
+import psutil
+
+from pharos.state import State
+
+ETH0_CARRIER = Path("/sys/class/net/eth0/carrier")
+
+
+def start_hotspot(ssid: str, password: str) -> None:
+    """Begins broadcasting a LAN"""
+
+
+def stop_hotspot() -> None:
+    pass
+
+
+def is_cable_connected() -> bool:
+    """Return True if an ethernet cable is plugged into the Pi"""
+    try:
+        return ETH0_CARRIER.read_text().strip() == "1"
+    except OSError:
+        return False
+
+
+def get_ethernet_address() -> str:
+    """Return eth0's IPv4 address, or an empty string if it has none."""
+    for address in psutil.net_if_addrs().get("eth0", []):
+        if address.family == socket.AF_INET:
+            return address.address
+    return ""
+
+
+def watch_internet(state: State) -> None:
+    """Keep state.internet_online updated. Loops forever, so run it in a background thread."""
+    while True:
+        state.internet_online = is_internet_online()
+        sleep(5)
+
+
+def is_internet_online() -> bool:
+    """Return True if the Pi can reach CloudFlare server (which is on the internet...)."""
+    try:
+        with socket.create_connection(("1.1.1.1", 443), timeout=2):
+            return True
+    except OSError:
+        False

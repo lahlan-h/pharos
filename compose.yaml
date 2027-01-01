@@ -5,6 +5,7 @@ services:
     env_file: .env
     restart: unless-stopped
     privileged: true # full hardware access
+    network_mode: host
     volumes:
       - /etc/pharos # persistent app data
       - /dev:/dev # allow docker to view dev ports
