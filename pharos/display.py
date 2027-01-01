@@ -58,9 +58,9 @@ class Display:
         self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
 
         self.draw_row(60, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
-        self.draw_row(110, "Pass", state.settings.hotspot_password, TEXT)
-        self.draw_row(160, "API", "10.42.0.1:8000", PRIMARY)
-        self.draw_row(210, "File", "state_test.st", TEXT)
+        self.draw_row(85, "Pass", state.settings.hotspot_password, TEXT)
+        self.draw_row(110, "API", "10.42.0.1:8000", PRIMARY)
+        self.draw_row(135, "File", "state_test.st", TEXT)
 
         self.draw_version()
         self.show()
