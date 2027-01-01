@@ -101,6 +101,8 @@ class Display:
 
         self.draw_line(66)
 
+        address = ""
+
         if not state.ethernet_in:
             headline, colour = "Waiting for cable", TEXT
             hint = "Plug into the ethernet port on the PHAROS unit."
@@ -129,7 +131,7 @@ class Display:
         """Writes error screen to PIM589 display"""
         self.clear(BACKGROUD_ERROR)
 
-        self.write_text(10, 10, "Pharos experienced an error", TEXT)
-        self.write_text(10, 10, error_description, TEXT)
+        self.write_text(10, 10, "Pharos experienced an error", TEXT, self.text_font)
+        self.write_text(10, 10, error_description, TEXT, self.text_font)
 
         self.show()
