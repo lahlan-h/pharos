@@ -37,7 +37,7 @@ def watch_internet(state: State) -> None:
     """Keep state.internet_online updated. Loops forever, so run it in a background thread."""
     while True:
         state.internet_online = is_internet_online()
-        sleep(5)
+        sleep(2)
 
 
 def is_internet_online() -> bool:
