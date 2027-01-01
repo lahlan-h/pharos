@@ -109,13 +109,16 @@ class Display:
             hint = "On a laptop, turn on internet sharing."
         elif not state.internet_online:
             headline, colour = "Cable in, no internet", WARNING
-            hint = f"Staff sign in at {state.ethernet_address}:8000"
+            hint = "Staff sign in at"
+            address = f"{state.ethernet_address}:8000"
         else:
             headline, colour = "Cable connected", SUCCESS
-            hint = f"Staff sign in at {state.ethernet_address}:8000"
+            hint = "Staff sign in at"
+            address = f"{state.ethernet_address}:8000"
 
-        self.write_text(25, 80, headline, colour, self.text_font)
-        self.write_text(25, 110, hint, TEXT_MUTED, self.text_font)
+        self.write_text(25, 75, headline, colour, self.text_font)
+        self.write_text(25, 120, hint, TEXT_MUTED, self.text_font)
+        self.write_text(25, 150, address, PRIMARY, self.text_font)
 
         self.draw_status(25, 195, "Internet", state.internet_online)
 
