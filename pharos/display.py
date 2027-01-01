@@ -56,6 +56,10 @@ class Display:
         self.draw.ellipse((186, y_axis + 10, 194, y_axis + 18), fill=colour)
         self.draw.text((200, y_axis), f"{subject} {word}", fill=TEXT, font=self.text_font)
 
+    def draw_line(self, y_axis: int) -> None:
+        """Draws a muted horizontal line across the screen."""
+        self.draw.line((10, y_axis, self.frame.width - 10, y_axis), fill=TEXT_MUTED)
+
     # screens
 
     def draw_operation_screen(self, state: State) -> None:
@@ -67,10 +71,12 @@ class Display:
         self.draw_status(8, "Rig", state.plc_online)
         self.draw_status(32, "API", True)
 
-        self.draw_row(60, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
-        self.draw_row(85, "Pass", state.settings.hotspot_password, TEXT)
-        self.draw_row(110, "API", "10.42.0.1:8000", PRIMARY)
-        self.draw_row(135, "File", "state_test.st", TEXT)
+        self.draw_line(40)
+
+        self.draw_row(70, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
+        self.draw_row(100, "Pass", state.settings.hotspot_password, TEXT)
+        self.draw_row(130, "API", "10.42.0.1:8000", PRIMARY)
+        self.draw_row(160, "File", "state_test.st", TEXT)
 
         self.draw_version()
         self.show()
