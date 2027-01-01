@@ -6,7 +6,7 @@
 <p align="center">
   <img src="images/plc-board.webp" alt="FX3U-24MT board with the BOOT0 pads circled in red and the RUN/STOP switch circled in green" style="border: 1px solid #ffffff; border-radius: 7px; padding: 12px;"/>
   <br>
-  <em>Red: bridging these two pads pulls BOOT0 HIGH, which starts the chip in bootloader mode. Green: the RUN/STOP switch (labelled POWER on the board).</em>
+  <em>Red: bridging these two pads pulls BOOT0 HIGH, which starts the chip in bootloader mode. Green: the RUN/STOP switch (where STOP is labelled POWER on the board).</em>
 </p>
 
 <h2>Equipment Needed</h2>
@@ -23,8 +23,11 @@ Without the OpenPLC Bootloader, uploads go through the chip's built-in ROM Bootl
 
 The OpenPLC Bootloader is installed at the start of MAIN FLASH, so it runs first on every normal power-on. It then checks the switch position:
 
-- **STOP:** Waits for a new program over serial
-- **RUN:** Starts the installed program and enables Modbus
+- **RUN:** Waits for a new program over serial (RUN LED off)
+- **STOP:** Starts the installed program and enables Modbus (RUN LED blinks)
+
+> [!NOTE]
+> The switch labels on this board are the reverse of what the firmware expects, so the positions above are the opposite of what the names suggest. Go by the RUN LED if unsure.
 
 BOOT0 is only needed once, to install the OpenPLC Bootloader itself.
 
@@ -59,6 +62,8 @@ venv/bin/pip install platformio
 
 ```bash
 sed -i 's|^\[env\]$|&\nplatform_packages =\n platformio/toolchain-gccarmnoneeabi@1.140201.0\n platformio/framework-arduinoststm32@4.30000.0|' platformio.ini
+sed -i 's|^\[fx_common\]$|&\nboard_build.flash_offset = 0x1000|' platformio.ini
+sed -i '/-D VECT_TAB_OFFSET=0x1000/d' platformio.ini
 ```
 
 ### 4. Build an ARM64 iec2c
@@ -112,5 +117,5 @@ stm32flash -w ~/openplc-uploader/.pio/build/stm32_bootloader/firmware.bin -v <po
 **Finish**
 
 1. Disconnect power.
-2. Move the switch (circled in green in the photo) to STOP.
+2. Move the switch (circled in green in the photo) to RUN, so the board waits for a program upload.
 3. Reconnect power. The board now boots the OpenPLC Bootloader.
