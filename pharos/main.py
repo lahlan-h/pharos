@@ -1,5 +1,5 @@
 import os
-from time import sleep, time
+from time import monotonic, sleep
 
 from pharos.buttons import Buttons
 from pharos.display import Display
@@ -28,9 +28,9 @@ def update_state(state: State, plc: PLC) -> None:
     """Refresh the state dataclass"""
 
     # A dead serial link blocks for the timeout, so only query once a second
-    if time.monotonic() - state.plc_checked_at >= 1.0:
+    if monotonic() - state.plc_checked_at >= 1.0:
         state.plc_online = plc.is_online()
-        state.plc_checked_at = time.monotonic()
+        state.plc_checked_at = monotonic()
 
 
 def setup() -> None:
@@ -73,3 +73,6 @@ def main() -> None:
 
     except ValueError as error:
         display.draw_error_screen(str(error))
+        # hold the error on screen, exiting would make Docker restart the container
+        while True:
+            sleep(1)
