@@ -102,18 +102,20 @@ class Display:
         self.draw_line(66)
 
         if not state.ethernet_in:
-            self.write_text(25, 75, "Waiting for cable", TEXT, self.text_font)
-            self.write_text(25, 105, "Plug into the ethernet port on the PHAROS unit.", TEXT_MUTED, self.text_font)
+            headline, colour = "Waiting for cable", TEXT
+            hint = "Plug into the ethernet port on the PHAROS unit."
         elif state.ethernet_address == "":
-            self.write_text(25, 75, "Cable in, no address", WARNING, self.text_font)
-            self.write_text(25, 105, "On a laptop, turn on internet sharing.", TEXT_MUTED, self.text_font)
+            headline, colour = "Cable in, no address", WARNING
+            hint = "On a laptop, turn on internet sharing."
         elif not state.internet_online:
-            self.write_text(25, 75, "Cable in, no internet", WARNING, self.text_font)
-            self.write_text(25, 105, f"Staff sign in at {state.ethernet_address}:8000", TEXT_MUTED, self.text_font)
+            headline, colour = "Cable in, no internet", WARNING
+            hint = f"Staff sign in at {state.ethernet_address}:8000"
         else:
-            self.write_text(25, 75, "Cable connected", SUCCESS, self.text_font)
-            self.write_text(25, 105, "Staff sign in at", TEXT_MUTED, self.text_font)
-            self.write_text(25, 135, f"{state.ethernet_address}:8000", PRIMARY, self.text_font)
+            headline, colour = "Cable connected", SUCCESS
+            hint = f"Staff sign in at {state.ethernet_address}:8000"
+
+        self.write_text(25, 80, headline, colour, self.text_font)
+        self.write_text(25, 110, hint, TEXT_MUTED, self.text_font)
 
         self.draw_status(25, 195, "Internet", state.internet_online)
 
