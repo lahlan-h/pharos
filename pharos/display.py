@@ -71,7 +71,7 @@ class Display:
         self.draw_status(8, "Rig", state.plc_online)
         self.draw_status(32, "API", True)
 
-        self.draw_line(40)
+        self.draw_line(66)
 
         self.draw_row(70, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
         self.draw_row(100, "Pass", state.settings.hotspot_password, TEXT)
