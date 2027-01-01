@@ -6,31 +6,7 @@ from time import sleep, time
 from pharos.buttons import Buttons
 from pharos.display import Display
 from pharos.plc import PLC
-
-
-class Mode(Enum):
-    OPERATION = "operation"
-    CONFIGURATION = "configuration"
-    ERROR = "error"
-
-
-@dataclass(frozen=True)
-class Settings:
-    rs232: str
-    hotspot_ssid: str
-    hotspot_password: str
-
-
-@dataclass
-class State:
-    settings: Settings
-    mode: Mode = Mode.OPERATION
-    plc_online: bool = False
-    plc_checked_at: float = 0.0
-
-    # ADDRESS
-    # API_PORT
-    # LAST_PROGRAM
+from pharos.state import Mode, Settings, State
 
 
 def read_setting(key: str) -> str:

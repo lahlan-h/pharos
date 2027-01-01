@@ -5,7 +5,7 @@ from pathlib import Path
 from displayhatmini import DisplayHATMini
 from PIL import Image, ImageDraw, ImageFont
 
-from pharos.main import State
+from pharos.state import State
 
 FONT_PATH = Path(__file__).parent / "fonts" / "VT323-Regular.ttf"
 
