@@ -81,3 +81,8 @@ def main() -> None:
         # hold the error on screen, exiting would make Docker restart the container
         while True:
             sleep(1)
+    except Exception as error:  # noqa: BLE001 - last resort, show any crash on the display
+        display.draw_error_screen(str(error))
+        # hold the error on screen, exiting would make Docker restart the container
+        while True:
+            sleep(1)
