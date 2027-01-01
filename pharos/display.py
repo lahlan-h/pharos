@@ -132,6 +132,6 @@ class Display:
         self.clear(BACKGROUD_ERROR)
 
         self.write_text(10, 10, "Pharos experienced an error", TEXT, self.text_font)
-        self.write_text(10, 10, error_description, TEXT, self.text_font)
+        self.write_text(20, 20, error_description, TEXT, self.text_font)
 
         self.show()
