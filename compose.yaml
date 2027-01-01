@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     privileged: true # full hardware access
     volumes:
+      - /etc/pharos # persistent app data
       - /dev:/dev # allow docker to view dev ports
     device_cgroup_rules:
       - "c 188:* rmw" # USB serial (ttyUSB*)
@@ -18,5 +19,5 @@ services:
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-    # check every 30 seconds, only the pharos container, delete the old image after
+    # check every 15 seconds, only the pharos container, delete the old image after
     command: --interval 15 --cleanup --include-restarting pharos
