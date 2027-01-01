@@ -46,4 +46,4 @@ def is_internet_online() -> bool:
         with socket.create_connection(("1.1.1.1", 443), timeout=2):
             return True
     except OSError:
-        False
+        return False
