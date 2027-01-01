@@ -51,7 +51,7 @@ def main() -> None:
         state = State(settings=load_environment())
         plc = PLC(state.settings.rs232)
         buttons = Buttons(display.display)
-        Thread(watch_internet, args=(state), daemon=True).start()
+        Thread(target=watch_internet, args=(state,), daemon=True).start()
 
         while True:
             button = buttons.get_press()
