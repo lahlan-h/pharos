@@ -49,6 +49,13 @@ class Display:
         self.draw.text((25, y_axis), subject, fill=TEXT_MUTED, font=self.text_font)
         self.draw.text((95, y_axis), content, fill=colour, font=self.text_font)
 
+    def draw_status(self, y_axis: int, subject: str, online: bool) -> None:
+        """Draws a coloured dot with '<subject> online' or '<subject> offline' in the top right."""
+        colour = SUCCESS if online else DANGER
+        word = "online" if online else "offline"
+        self.draw.ellipse((186, y_axis + 10, 194, y_axis + 18), fill=colour)
+        self.draw.text((200, y_axis), f"{subject} {word}", fill=TEXT, font=self.text_font)
+
     # screens
 
     def draw_operation_screen(self, state: State) -> None:
@@ -56,6 +63,9 @@ class Display:
         self.clear(BACKGROUND)
 
         self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
+
+        self.draw_status(8, "Rig", state.plc_online)
+        self.draw_status(32, "API", True)
 
         self.draw_row(60, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
         self.draw_row(85, "Pass", state.settings.hotspot_password, TEXT)
