@@ -1,7 +1,5 @@
 import os
-from dataclasses import dataclass
-from enum import Enum
-from time import monotonic, sleep, time
+from time import sleep, time
 
 from pharos.buttons import Buttons
 from pharos.display import Display
