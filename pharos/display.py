@@ -5,6 +5,8 @@ from pathlib import Path
 from displayhatmini import DisplayHATMini
 from PIL import Image, ImageDraw, ImageFont
 
+from pharos.main import State
+
 FONT_PATH = Path(__file__).parent / "fonts" / "VT323-Regular.ttf"
 
 BACKGROUND = "#12151a"
@@ -31,27 +33,39 @@ class Display:
     # drawing helpers
 
     def clear(self, colour: str) -> None:
+        """Clears the screen and sets it to the provided colour."""
         self.draw.rectangle((0, 0, self.frame.width, self.frame.height), fill=colour)
 
     def draw_version(self) -> None:
+        """Draws the version of the PHAROS software in the bottom right corner."""
         self.draw.text((253, 215), self.app_version, fill=TEXT_MUTED, font=self.text_font)
 
     def show(self) -> None:
+        """Writes the frame to the screen."""
         self.display.st7789.display(self.frame.rotate(180))  # panel is mounted upside down
+
+    def draw_row(self, y_axis: int, subject: str, content: str, colour: str) -> None:
+        """Draws a muted subject with its content in a fixed column beside it."""
+        self.draw.text((25, y_axis), subject, fill=TEXT_MUTED, font=self.text_font)
+        self.draw.text((95, y_axis), content, fill=colour, font=self.text_font)
 
     # screens
 
-    def draw_operation_screen(self) -> None:
+    def draw_operation_screen(self, state: State) -> None:
         """Writes operation screen to PIM589 display"""
         self.clear(BACKGROUND)
 
         self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
-        self.draw.text((50, 60), "Operation Screen", fill=TEXT, font=self.text_font)
+
+        self.draw_row(60, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
+        self.draw_row(110, "Pass", state.settings.hotspot_password, TEXT)
+        self.draw_row(160, "API", "10.42.0.1:8000", PRIMARY)
+        self.draw_row(210, "File", "state_test.st", TEXT)
 
         self.draw_version()
         self.show()
 
-    def draw_configuration_screen(self) -> None:
+    def draw_configuration_screen(self, state: State) -> None:
         """Writes configuration screen to PIM589 display"""
         self.clear(BACKGROUND)
 
@@ -71,7 +85,7 @@ class Display:
         lines = textwrap.wrap(error_description, width=max_chars, initial_indent="- ", subsequent_indent="  ")
 
         self.draw.text((10, 10), "PHAROS experienced an error", fill=TEXT, font=self.text_font)
-        self.draw.text((margin, 40), "\n".join(lines), fill=TEXT_MUTED, font=self.text_font)
+        self.draw.text((margin, 40), "\n".join(lines), fill=TEXT, font=self.text_font)
 
         self.draw_version()
         self.show()
