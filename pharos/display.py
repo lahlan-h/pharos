@@ -112,9 +112,10 @@ class Display:
             self.write_text(25, 105, f"Staff sign in at {state.ethernet_address}:8000", TEXT_MUTED, self.text_font)
         else:
             self.write_text(25, 75, "Cable connected", SUCCESS, self.text_font)
-            self.write_text(25, 105, f"Staff sign in at {state.ethernet_address}:8000", PRIMARY, self.text_font)
+            self.write_text(25, 105, "Staff sign in at", TEXT_MUTED, self.text_font)
+            self.write_text(25, 135, f"{state.ethernet_address}:8000", PRIMARY, self.text_font)
 
-        self.draw_status(25, 145, "Internet", state.internet_online)
+        self.draw_status(25, 195, "Internet", state.internet_online)
 
         self.draw_version()
         self.show()
