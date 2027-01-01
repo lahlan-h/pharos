@@ -66,17 +66,17 @@ class Display:
         """Writes operation screen to PIM589 display"""
         self.clear(BACKGROUND)
 
-        self.draw.text((10, 10), "PHAROS", fill=TEXT, font=self.title_font)
+        self.draw.text((10, 15), "PHAROS", fill=TEXT, font=self.title_font)
 
         self.draw_status(8, "Rig", state.plc_online)
         self.draw_status(32, "API", True)
 
         self.draw_line(66)
 
-        self.draw_row(70, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
-        self.draw_row(100, "Pass", state.settings.hotspot_password, TEXT)
-        self.draw_row(130, "API", "10.42.0.1:8000", PRIMARY)
-        self.draw_row(160, "File", "state_test.st", TEXT)
+        self.draw_row(85, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
+        self.draw_row(105, "Pass", state.settings.hotspot_password, TEXT)
+        self.draw_row(125, "API", "10.42.0.1:8000", PRIMARY)
+        self.draw_row(145, "File", "state_test.st", TEXT)
 
         self.draw_version()
         self.show()
