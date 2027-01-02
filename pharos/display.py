@@ -10,7 +10,7 @@ from pharos.state import State
 FONT_PATH = Path(__file__).parent / "fonts" / "VT323-Regular.ttf"
 
 BACKGROUND = "#12151a"
-BACKGROUD_ERROR = "#3300ff"
+BACKGROUND_ERROR = "#3300ff"
 TEXT = "#e8ecf1"
 TEXT_MUTED = "#a0a0b4"
 PRIMARY = "#abd7e5"
@@ -72,7 +72,7 @@ class Display:
     # screens
 
     def draw_operation_screen(self, state: State) -> None:
-        """Writes operation screen to PIM589 display"""
+        """Writes operation screen to PIM589 display."""
         self.clear(BACKGROUND)
 
         self.write_text(10, 15, "PHAROS", TEXT, self.title_font)
@@ -100,7 +100,7 @@ class Display:
         self.show()
 
     def draw_configuration_screen(self, state: State) -> None:
-        """Writes configuration screen to PIM589 display"""
+        """Writes configuration screen to PIM589 display."""
         self.clear(BACKGROUND)
 
         self.write_text(10, 15, "SETTINGS", TEXT, self.title_font)
@@ -137,10 +137,22 @@ class Display:
         self.show()
 
     def draw_error_screen(self, error_description) -> None:
-        """Writes error screen to PIM589 display"""
-        self.clear(BACKGROUD_ERROR)
+        """Writes error screen to PIM589 display."""
+        self.clear(BACKGROUND_ERROR)
 
         self.write_text(10, 10, "Pharos experienced an error", TEXT, self.text_font)
         self.write_text(40, 40, error_description, TEXT, self.text_font)
 
+        self.show()
+
+    def draw_reboot_screen(self) -> None:
+        """Writes reboot screen to PIM589 display."""
+        self.clear(BACKGROUND)
+
+        self.write_text(10, 10, "Rebooting...", TEXT, self.text_font)
+        self.write_text(
+            40, 40, "Keep the unit powered. It will be ready in about a minute. ", TEXT_MUTED, self.text_font
+        )
+
+        self.draw_version()
         self.show()

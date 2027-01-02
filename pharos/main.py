@@ -14,6 +14,7 @@ from pharos.network import (
 )
 from pharos.plc import PLC
 from pharos.state import Mode, Settings, State
+from pharos.system import reboot_pi
 
 
 def read_setting(key: str) -> str:
@@ -52,6 +53,7 @@ def setup() -> None:
     # initate configuration files
     # /etc/pharos/config.json -> last flash program name, maybe API deeds
     # /etc/pharos/program.st -> store last flashed program here to load coils, discrete regisers, holding registers, input registers into API
+    # initiate hotspot
 
 
 def main() -> None:
@@ -68,14 +70,19 @@ def main() -> None:
 
             match button:
                 case "A":
+                    display.draw_reboot_screen()
+                    reboot_pi()
+                    while True:
+                        sleep(1)
+                case "B":
                     if state.hotspot_address == "":
                         Thread(
                             target=start_hotspot,
                             args=(state.settings.hotspot_ssid, state.settings.hotspot_password),
                             daemon=True,
                         ).start()
-                case "B":
-                    Thread(target=stop_hotspot, daemon=True).start()
+                    else:
+                        Thread(target=stop_hotspot, daemon=True).start()
                 case "X":
                     state.mode = Mode.CONFIGURATION
                 case "Y":
