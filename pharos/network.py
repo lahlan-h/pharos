@@ -7,7 +7,7 @@ import psutil
 
 from pharos.state import State
 
-HOTSPOT_INTERFACE = "WLAN0"
+HOTSPOT_INTERFACE = "wlan0"
 HOTSPOT_NAME = "pharos-hotspot"
 ETH0_CARRIER = Path("/sys/class/net/eth0/carrier")
 
