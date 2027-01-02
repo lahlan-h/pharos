@@ -6,11 +6,11 @@ from pharos.buttons import Buttons
 from pharos.display import Display
 from pharos.network import (
     get_ethernet_address,
+    get_hotspot_address,
     is_cable_connected,
     start_hotspot,
     stop_hotspot,
     watch_internet,
-    get_hotspot_address,
 )
 from pharos.plc import PLC
 from pharos.state import Mode, Settings, State

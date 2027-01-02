@@ -13,7 +13,7 @@ ETH0_CARRIER = Path("/sys/class/net/eth0/carrier")
 
 
 def start_hotspot(ssid: str, password: str) -> None:
-    """Stop broadcasting the Wi-Fi network. Raise an exception on failure."""
+    """Begin broadcasting a joinable Wi-Fi network. Raise an exception on failure."""
     subprocess.run(
         [
             "nmcli",
@@ -38,7 +38,7 @@ def stop_hotspot() -> None:
     subprocess.run(["nmcli", "connection", "down", HOTSPOT_NAME], check=False)
 
 
-def get_hotspot_address() -> None:
+def get_hotspot_address() -> str:
     """Return the Pi's hotspot address or an empty string."""
     for address in psutil.net_if_addrs().get(HOTSPOT_INTERFACE, []):
         if address.family == socket.AF_INET:
