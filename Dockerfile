@@ -5,7 +5,7 @@ FROM python:3.13-slim
 COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 # compiler for packages that build from source (spidev)
-RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev network-manager \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
