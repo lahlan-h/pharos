@@ -121,7 +121,7 @@ class Display:
         elif not state.internet_online:
             headline, colour = "Cable in, no internet", WARNING
             hint = "Staff sign in at"
-            address = f"{state.ethernet_address}:8000"
+            address = f"{state.ethernet_address}:{state.settings.port}"
         else:
             headline, colour = "Cable connected", SUCCESS
             hint = "Staff sign in at"
