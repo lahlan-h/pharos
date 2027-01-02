@@ -14,23 +14,49 @@ ETH0_CARRIER = Path("/sys/class/net/eth0/carrier")
 
 def start_hotspot(ssid: str, password: str) -> None:
     """Begin broadcasting a joinable Wi-Fi network. Raise an exception on failure."""
+    # Remove any old profile so the settings below always apply
+    subprocess.run(["nmcli", "connection", "delete", HOTSPOT_NAME], check=False)
+
     subprocess.run(
         [
             "nmcli",
-            "device",
+            "connection",
+            "add",
+            "type",
             "wifi",
-            "hotspot",
             "ifname",
             HOTSPOT_INTERFACE,
             "con-name",
             HOTSPOT_NAME,
+            "autoconnect",
+            "no",
             "ssid",
             ssid,
-            "password",
+            "wifi.mode",
+            "ap",
+            "wifi.band",
+            "bg",
+            "ipv4.method",
+            "shared",
+            "ipv6.method",
+            "disabled",
+            "wifi-sec.key-mgmt",
+            "wpa-psk",
+            "wifi-sec.proto",
+            "rsn",
+            "wifi-sec.pairwise",
+            "ccmp",
+            "wifi-sec.group",
+            "ccmp",
+            "wifi-sec.pmf",
+            "disable",  # WPA2 only, phones can't join the WPA3 offer
+            "wifi-sec.psk",
             password,
         ],
         check=True,
     )
+
+    subprocess.run(["nmcli", "connection", "up", HOTSPOT_NAME], check=True)
 
 
 def stop_hotspot() -> None:
