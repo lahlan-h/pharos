@@ -9,6 +9,7 @@ services:
     volumes:
       - /etc/pharos # persistent app data
       - /dev:/dev # allow docker to view dev ports
+      - /var/run/dbus:/var/run/dbus # lets nmcli reach NetworkManager
     device_cgroup_rules:
       - "c 188:* rmw" # USB serial (ttyUSB*)
       - "c 153:* rw" # SPI (spidev*) - display pixels
