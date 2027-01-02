@@ -68,11 +68,12 @@ def main() -> None:
 
             match button:
                 case "A":
-                    Thread(
-                        target=start_hotspot,
-                        args=(state.settings.hotspot_ssid, state.settings.hotspot_password),
-                        daemon=True,
-                    ).start()
+                    if state.hotspot_address == "":
+                        Thread(
+                            target=start_hotspot,
+                            args=(state.settings.hotspot_ssid, state.settings.hotspot_password),
+                            daemon=True,
+                        ).start()
                 case "B":
                     Thread(target=stop_hotspot, daemon=True).start()
                 case "X":
