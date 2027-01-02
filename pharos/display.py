@@ -16,7 +16,7 @@ TEXT_MUTED = "#a0a0b4"
 PRIMARY = "#abd7e5"
 SUCCESS = "#70db5d"
 DANGER = "#ff5b5b"
-WARNING = "#ff7b2e"
+WARNING = "#ffc233"
 
 
 class Display:
