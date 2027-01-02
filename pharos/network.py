@@ -17,6 +17,11 @@ def stop_hotspot() -> None:
     pass
 
 
+def get_hotspot_address() -> None:
+    """Return the Pi's hotspot address or an empty string."""
+    pass
+
+
 def is_cable_connected() -> bool:
     """Return True if an ethernet cable is plugged into the Pi"""
     try:
