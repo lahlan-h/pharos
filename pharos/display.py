@@ -89,7 +89,11 @@ class Display:
             self.draw_row(75, "Wi-Fi", "OFF", DANGER)
             self.draw_row(115, "Pass", "-", TEXT_MUTED)
 
-        self.draw_row(155, "API", "10.42.0.1:8000", PRIMARY)
+        if state.hotspot_address != "":
+            self.draw_row(155, "API", f"{state.hotspot_address}:{state.settings.port}", PRIMARY)
+        else:
+            self.draw_row(155, "API", "Unreachable", WARNING)
+
         self.draw_row(195, "File", "state_test.st", TEXT)
 
         self.draw_version()

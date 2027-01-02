@@ -13,6 +13,7 @@ class Settings:
     rs232: str
     hotspot_ssid: str
     hotspot_password: str
+    port: int
 
 
 @dataclass

@@ -30,6 +30,7 @@ def load_environment() -> Settings:
         rs232=read_setting("RS232"),
         hotspot_ssid=read_setting("HOTSPOT_SSID"),
         hotspot_password=read_setting("HOTSPOT_PASSWORD"),
+        port=read_setting("PORT"),
     )
 
 
