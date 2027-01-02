@@ -4,7 +4,14 @@ from time import monotonic, sleep
 
 from pharos.buttons import Buttons
 from pharos.display import Display
-from pharos.network import get_ethernet_address, is_cable_connected, watch_internet
+from pharos.network import (
+    get_ethernet_address,
+    is_cable_connected,
+    start_hotspot,
+    stop_hotspot,
+    watch_internet,
+    get_hotspot_address,
+)
 from pharos.plc import PLC
 from pharos.state import Mode, Settings, State
 
@@ -30,6 +37,8 @@ def update_state(state: State, plc: PLC) -> None:
     """Refresh the state dataclass"""
     state.ethernet_in = is_cable_connected()
     state.ethernet_address = get_ethernet_address()
+    state.hotspot_address = get_hotspot_address()
+    state.hotspot_online = state.hotspot_address != ""
 
     # A dead serial link blocks for the timeout, so only query once a second
     if monotonic() - state.plc_checked_at >= 1.0:
@@ -57,8 +66,10 @@ def main() -> None:
             button = buttons.get_press()
 
             match button:
-                case "A" | "B":
-                    state.mode = Mode.ERROR
+                case "A":
+                    start_hotspot()
+                case "B":
+                    stop_hotspot()
                 case "X":
                     state.mode = Mode.CONFIGURATION
                 case "Y":

@@ -82,8 +82,13 @@ class Display:
 
         self.draw_line(66)
 
-        self.draw_row(75, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
-        self.draw_row(115, "Pass", state.settings.hotspot_password, TEXT)
+        if state.hotspot_online:
+            self.draw_row(75, "Wi-Fi", state.settings.hotspot_ssid, TEXT)
+            self.draw_row(115, "Pass", state.settings.hotspot_password, TEXT)
+        else:
+            self.draw_row(75, "Wi-Fi", "OFF", DANGER)
+            self.draw_row(115, "Pass", "-", TEXT_MUTED)
+
         self.draw_row(155, "API", "10.42.0.1:8000", PRIMARY)
         self.draw_row(195, "File", "state_test.st", TEXT)
 

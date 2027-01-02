@@ -22,6 +22,8 @@ class State:
     plc_online: bool = False
     ethernet_in: bool = False
     ethernet_address: str = ""
+    hotspot_online: bool = False
+    hotspot_address: str = ""
     internet_online: bool = False
     plc_checked_at: float = 0.0
 
