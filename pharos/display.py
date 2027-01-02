@@ -125,7 +125,7 @@ class Display:
         else:
             headline, colour = "Cable connected", SUCCESS
             hint = "Staff sign in at"
-            address = f"{state.ethernet_address}:8000"
+            address = f"{state.ethernet_address}:{state.settings.port}"
 
         self.write_text(25, 75, headline, colour, self.text_font)
         self.write_text(25, 120, hint, TEXT_MUTED, self.text_font)
