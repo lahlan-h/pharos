@@ -67,7 +67,7 @@ def main() -> None:
 
             match button:
                 case "A":
-                    start_hotspot()
+                    start_hotspot(state.settings.hotspot_ssid, state.settings.hotspot_password)
                 case "B":
                     stop_hotspot()
                 case "X":
